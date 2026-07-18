@@ -1,0 +1,132 @@
+:root {
+  --bg-color: #fafafa;
+  --text-color: #1a1a1a;
+  --header-bg: #f0f0f0;
+  --border-color: #ddd;
+  --accent-color: #4a90e2;
+  --muted-color: #888;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --header-bg: #2a2a2a;
+    --border-color: #3a3a3a;
+    --accent-color: #5ea1f7;
+    --muted-color: #999;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  -webkit-app-region: drag; /* ヘッダーをドラッグしてウィンドウ移動できるようにする */
+}
+
+header button {
+  -webkit-app-region: no-drag; /* ボタンはドラッグ対象から除外 */
+}
+
+header h1 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.status .dot.show {
+  opacity: 1;
+}
+
+#clearBtn {
+  font-size: 12px;
+  color: var(--muted-color);
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#clearBtn:hover {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}
+
+textarea {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 20px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+footer {
+  padding: 6px 16px;
+  background-color: var(--header-bg);
+  border-top: 1px solid var(--border-color);
+  font-size: 11px;
+  color: var(--muted-color);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 480px) {
+  header h1 { font-size: 14px; }
+  textarea { padding: 14px; font-size: 15px; }
+  footer { font-size: 10px; padding: 5px 12px; }
+}

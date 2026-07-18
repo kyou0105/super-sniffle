@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>メモ帳</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>📝 メモ帳</h1>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div class="status"><span class="dot" id="saveDot"></span><span id="saveText">保存済み</span></div>
+    <button id="clearBtn">全消去</button>
+  </div>
+</header>
+
+<textarea id="editor" placeholder="ここに入力してください…" spellcheck="false" autofocus></textarea>
+
+<footer>
+  <span id="charCount">0 文字</span>
+  <span id="lastSaved"></span>
+</footer>
+
+<script src="renderer.js"></script>
+</body>
+</html>

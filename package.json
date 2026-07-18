@@ -1,0 +1,14 @@
+{
+  "name": "simple-memo-app",
+  "version": "1.0.0",
+  "description": "シンプルなデスクトップメモ帳アプリ（自動保存対応）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
